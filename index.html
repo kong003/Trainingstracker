@@ -75,15 +75,20 @@ header h1{font-size:40px;letter-spacing:.01em}
 .hint.warn{background:light-dark(#fff3d6,#3a2e12);color:light-dark(#7a5200,#f3cf7a)}
 .hint{display:inline-block;margin-top:8px;background:var(--okbg);color:var(--oktx);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
 .rows{margin-top:12px;display:grid;gap:8px}
-.rh,.row{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr) 52px;gap:8px;align-items:center}
-.rh{font-size:13px;color:var(--mut)}.rh span:nth-child(2),.rh span:nth-child(3){text-align:right;padding-right:10px}
+.rh,.row{display:grid;grid-template-columns:3.2em minmax(0,1.7fr) minmax(0,1fr) 48px;gap:8px;align-items:center}
+.rh{font-size:13px;color:var(--mut)}.rh span:nth-child(2),.rh span:nth-child(3){text-align:center}
 .row .n{font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:var(--mut);line-height:1}
 .row .n small{display:block;font:500 12px/1.2 Barlow;margin-top:2px}
 .row label{position:relative;display:block}
 .row input{width:100%;height:48px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;font:600 18px Barlow;padding:0 40px 0 10px;text-align:right}
 .row input::placeholder{color:var(--mut);opacity:.7}
 .row label span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mut);pointer-events:none}
-.chk{width:52px;height:48px;padding:0;background:var(--field);border:1px solid var(--line);color:var(--mut);font-size:22px}
+.kgs{display:flex;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden}
+.kgs input{border:0!important;border-radius:0!important;background:transparent!important;padding:0 2px!important;text-align:center!important;height:46px!important;flex:1;min-width:0}
+.st{flex:none;width:32px;min-height:46px;padding:0;border-radius:0;background:transparent;color:var(--ink);font-size:22px;font-weight:600}
+.st:active{background:var(--line)}
+label input[data-f=r]{padding:0 6px!important;text-align:center!important}
+.chk{width:48px;height:48px;padding:0;background:var(--field);border:1px solid var(--line);color:var(--mut);font-size:22px}
 .chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .row.done input{opacity:.65}
 .adj{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.adj button{flex:1;min-height:44px;font-size:15px;white-space:nowrap;padding:0 10px}.tbtn{flex:1.6!important;font-variant-numeric:tabular-nums}.tbtn[aria-expanded=true]{border-color:var(--red)}
@@ -103,6 +108,7 @@ header h1{font-size:40px;letter-spacing:.01em}
 .more summary{font-size:15px;font-weight:600;color:var(--mut);cursor:pointer;min-height:36px;display:flex;align-items:center}
 .more ul{margin:4px 0 8px;padding-left:1.2em;font-size:15px}
 .more textarea{width:100%;min-height:60px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:8px 10px;font:15px/1.4 Barlow}
+.swap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px;font-size:15px}.swap span{width:100%;color:var(--mut)}.swap button{min-height:40px;font-size:15px;padding:0 12px}.swap .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .more a{font-size:15px;font-weight:600}
 </style>
 <main class="wrap">
@@ -178,7 +184,7 @@ details.box ul{padding-left:1.2em;margin:0}
         <li><b>Steigern:</b> Die Satzzahl stellst du hier oben ein (zum Wiedereinstieg reichen 2), einzelne Sätze kannst du per „+ Satz“ ergänzen. Schaffst du in allen Sätzen die obere Wiederholungszahl, schlägt die App beim nächsten Mal +2,5 kg vor.</li>
         <li><b>Pausen:</b> Jede Übung hat ihre eigene Pausenzeit. Tippe unter den Sätzen auf „⏱ Pause“ und stelle Minuten und Sekunden mit den Rädern ein. Große Übungen wie Beinpresse und Kreuzheben brauchen eher 2 Minuten, die anderen 60–90 Sekunden.</li>
         <li><b>Rhythmus:</b> 3 Einheiten pro Woche, A und B im Wechsel, mindestens ein Ruhetag dazwischen.</li>
-        <li><b>Technik vor Gewicht:</b> Unter jeder Übung findest du kurze Hinweise und ein Video-Link.</li>
+        <li><b>Technik vor Gewicht:</b> Unter jeder Übung findest du kurze Hinweise und einen Video-Link. Dort kannst du die Übung auch gegen eine gleichwertige tauschen, z. B. wenn ein Gerät belegt ist.</li>
         <li><b>Schmerz ist ein Stoppsignal:</b> Ziehen im Muskel ist normal, stechender Schmerz im Gelenk oder Rücken nicht.</li>
       </ul></div>
     </details>
@@ -210,19 +216,28 @@ details.box ul{padding-left:1.2em;margin:0}
 
 <script>
 {
-const P={
-  A:{ex:[
-    {id:'lp',rest:120,n:'Beinpresse',lo:10,hi:12,tips:['Füße schulterbreit mittig auf die Platte, Knie zeigen in Richtung Fußspitzen.','Nur so tief, wie der Po fest am Polster bleibt.','Oben die Knie nicht ganz durchdrücken.']},
-    {id:'cp',rest:90,n:'Brustpresse oder Bankdrücken',lo:10,hi:12,tips:['Sitz so einstellen, dass die Griffe auf Brusthöhe sind.','Schulterblätter nach hinten-unten ziehen und dort lassen.','Langsam zurück, das Gewicht zwischen den Wiederholungen nicht ablegen.']},
-    {id:'lat',rest:90,n:'Latzug zur Brust',lo:10,hi:12,tips:['Brust raus, leicht nach hinten lehnen.','Stange zur oberen Brust ziehen, Ellbogen zeigen nach unten.','Nie hinter den Kopf ziehen, langsam nach oben zurück.']}
-  ]},
-  B:{ex:[
-    {id:'rdl',rest:120,n:'Rumänisches Kreuzheben (Kurzhanteln)',lo:10,hi:10,tips:['Hanteln eng an den Beinen führen, Knie leicht gebeugt.','Hüfte nach hinten schieben, Rücken bleibt gerade.','Nur so weit runter, bis du hinten im Oberschenkel Zug spürst.']},
-    {id:'sp',rest:90,n:'Schulterdrücken',lo:10,hi:12,tips:['Bauch und Po anspannen, kein Hohlkreuz.','Gewicht über den Kopf drücken, Ellbogen leicht vor dem Körper.','Unten bis etwa Kinnhöhe absenken.']},
-    {id:'row',rest:90,n:'Rudern am Kabel (sitzend)',lo:10,hi:12,tips:['Aufrecht sitzen, Brust raus.','Griff zum Bauch ziehen und die Schulterblätter zusammendrücken.','Ohne Schwung aus dem Oberkörper arbeiten.']}
-  ]}
+const T={
+  lp:{rest:120,n:'Beinpresse',lo:10,hi:12,tips:['Füße schulterbreit mittig auf die Platte, Knie zeigen in Richtung Fußspitzen.','Nur so tief, wie der Po fest am Polster bleibt.','Oben die Knie nicht ganz durchdrücken.']},
+  sq:{rest:150,n:'Kniebeuge (Langhantel)',lo:8,hi:10,tips:['Stange auf dem oberen Rücken, nicht auf dem Nacken.','Hüfte nach hinten-unten, Knie folgen den Fußspitzen, Fersen bleiben am Boden.','Rücken gerade, Blick nach vorn; erst mit leerer Stange üben.']},
+  gs:{rest:90,step:2,n:'Goblet Squat (Kurzhantel)',lo:10,hi:12,tips:['Kurzhantel senkrecht vor der Brust halten.','Aufrecht tief gehen, Ellbogen zwischen die Knie.','Über die ganze Fußsohle hochdrücken.']},
+  cp:{rest:90,n:'Brustpresse (Maschine)',lo:10,hi:12,tips:['Sitz so einstellen, dass die Griffe auf Brusthöhe sind.','Schulterblätter nach hinten-unten ziehen und dort lassen.','Langsam zurück, das Gewicht zwischen den Wiederholungen nicht ablegen.']},
+  bb:{rest:120,n:'Bankdrücken (Langhantel)',lo:8,hi:10,tips:['Schulterblätter zusammen, Füße fest am Boden.','Stange kontrolliert zur unteren Brust, Ellbogen etwa 45° vom Körper.','Anfangs mit Sicherungsablagen oder Trainingspartner.']},
+  db:{rest:90,step:2,n:'Bankdrücken (Kurzhanteln)',lo:10,hi:12,tips:['Hanteln über der Brust, Handflächen zeigen Richtung Füße.','Langsam bis auf Brusthöhe absenken.','Hanteln beim Hochdrücken leicht zueinander führen.']},
+  lat:{rest:90,n:'Latzug zur Brust',lo:10,hi:12,tips:['Brust raus, leicht nach hinten lehnen.','Stange zur oberen Brust ziehen, Ellbogen zeigen nach unten.','Nie hinter den Kopf ziehen, langsam nach oben zurück.']},
+  lng:{rest:90,n:'Latzug enger Griff',lo:10,hi:12,tips:['Enger Griff (V-Griff), Handflächen zueinander.','Zur Brust ziehen, Ellbogen eng am Körper.','Oben die Arme fast ganz strecken.']},
+  rdl:{rest:120,step:2,n:'Rumänisches Kreuzheben (Kurzhanteln)',lo:10,hi:10,tips:['Hanteln eng an den Beinen führen, Knie leicht gebeugt.','Hüfte nach hinten schieben, Rücken bleibt gerade.','Nur so weit runter, bis du hinten im Oberschenkel Zug spürst.']},
+  dl:{rest:150,n:'Kreuzheben (Langhantel)',lo:6,hi:8,tips:['Stange über der Fußmitte, Schienbeine nah dran.','Rücken gerade und Bauch fest, dann aus den Beinen drücken.','Stange am Körper entlang führen, oben aufrecht stehen, nicht nach hinten lehnen.']},
+  hip:{rest:90,n:'Hip Thrust',lo:10,hi:12,tips:['Oberer Rücken auf der Bank, Füße hüftbreit.','Hüfte hochdrücken, bis Oberkörper und Oberschenkel eine Linie bilden.','Oben den Po fest anspannen, Kinn leicht zur Brust.']},
+  sp:{rest:90,n:'Schulterdrücken (Maschine)',lo:10,hi:12,tips:['Bauch und Po anspannen, kein Hohlkreuz.','Gewicht über den Kopf drücken, Ellbogen leicht vor dem Körper.','Unten bis etwa Kinnhöhe absenken.']},
+  sds:{rest:90,step:2,n:'Schulterdrücken (Kurzhanteln, sitzend)',lo:10,hi:12,tips:['Rückenlehne fast senkrecht, Rücken anlehnen.','Hanteln auf Ohrhöhe starten, nach oben drücken.','Kontrolliert zurück, nicht abfedern.']},
+  row:{rest:90,n:'Rudern am Kabel (sitzend)',lo:10,hi:12,tips:['Aufrecht sitzen, Brust raus.','Griff zum Bauch ziehen und die Schulterblätter zusammendrücken.','Ohne Schwung aus dem Oberkörper arbeiten.']},
+  rm:{rest:90,n:'Rudern an der Maschine (Brustauflage)',lo:10,hi:12,tips:['Brust fest an das Polster.','Griffe zum Körper ziehen, Ellbogen nach hinten.','Schulterblätter am Ende zusammendrücken.']},
+  dbr:{rest:75,step:2,n:'Einarmiges Kurzhantelrudern',lo:10,hi:12,tips:['Knie und Hand auf der Bank, Rücken gerade.','Hantel zur Hüfte ziehen, nicht zur Schulter.','Ohne Drehen des Oberkörpers, dann Seite wechseln.']}
 };
-const ALL=[...P.A.ex,...P.B.ex],EX=Object.fromEntries(ALL.map(e=>[e.id,e]));
+for(const k in T)T[k].id=k;
+const P={A:{slots:[['lp','sq','gs'],['cp','bb','db'],['lat','lng']]},B:{slots:[['rdl','dl','hip'],['sp','sds'],['row','rm','dbr']]}};
+const exs=p=>P[p].slots.map((s,i)=>T[(S.cfg.choice&&s.includes(S.cfg.choice[p+i]))?S.cfg.choice[p+i]:s[0]]);
+const ALL=Object.values(T),EX=T;
 const KEY='ganzkoerper-v1',STEP=2.5;
 const restOf=id=>{const v=S.cfg.restEx&&+S.cfg.restEx[id];return v>0?v:(EX[id]&&EX[id].rest)||90};
 const nSets=()=>Math.min(8,Math.max(1,+S.cfg.sets||2));
@@ -248,17 +263,17 @@ function last(id){for(const h of S.hist){if(h.ex&&Array.isArray(h.ex[id])&&h.ex[
 function best(id,skip){let b=null;S.hist.forEach((h,i)=>{if(i===skip||!h.ex||!Array.isArray(h.ex[id]))return;for(const s of h.ex[id]){const k=num(s.kg);if(k!=null&&(b==null||k>b))b=k}});return b}
 function shouldUp(e,l){return !!l&&l.sets.length>=nSets()&&l.sets.every(s=>num(s.r)!=null&&num(s.r)>=e.hi)}
 function draft(p){
-  if(!S.draft[p]){const d={};for(const e of P[p].ex){const l=last(e.id),up=shouldUp(e,l);
-    d[e.id]=Array.from({length:nSets()},(_,i)=>{const ls=l&&(l.sets[i]||l.sets[l.sets.length-1]);let kg=ls?num(ls.kg):null;if(kg!=null&&up)kg+=STEP;return{kg:kg==null?'':fmt(kg),r:'',done:false}})}
-    S.draft[p]=d}
-  return S.draft[p];
+  const d=S.draft[p]=S.draft[p]||{};
+  for(const e of exs(p)){if(Array.isArray(d[e.id]))continue;const l=last(e.id),up=shouldUp(e,l);
+    d[e.id]=Array.from({length:nSets()},(_,i)=>{const ls=l&&(l.sets[i]||l.sets[l.sets.length-1]);let kg=ls?num(ls.kg):null;if(kg!=null&&up)kg+=e.step||STEP;return{kg:kg==null?'':fmt(kg),r:'',done:false}})}
+  return d;
 }
 function touch(){let fresh=false;if(S.draft.active!==cur){S.draft.active=cur;S.draft.start=Date.now();fresh=true}else if(!S.draft.start){S.draft.start=Date.now();fresh=true}
   if(fresh&&'wakeLock' in navigator&&$('wake').getAttribute('aria-pressed')!=='true')wakeOn()}
 
 /* Zeitauswahl mit Scroll-Rädern */
-const WARMREST=60,IH=44,MINS=[...Array(10).keys()],SECS=[...Array(12).keys()].map(i=>i*5);
-let pickEx=null,pick=90,wt=null;
+const IH=44,MINS=[...Array(10).keys()],SECS=[...Array(12).keys()].map(i=>i*5);
+let swapOpen=null,pickEx=null,pick=90,wt=null;
 function pickerHTML(){return '<div class="picker" role="group" aria-label="Pausenzeit wählen"><p>Minuten und Sekunden scrollen</p><div class="wheels">'+
   '<div class="wheel" data-w="m" tabindex="0" aria-label="Minuten">'+MINS.map(m=>'<div data-v="'+m+'">'+m+'</div>').join('')+'</div><small>min</small>'+
   '<span class="c">:</span>'+
@@ -284,27 +299,27 @@ function render(){
   for(const k of ['A','B'])$('t'+k).setAttribute('aria-pressed',k===cur);
   renderWeek();
   document.body.appendChild($('timer'));
-  const d=draft(cur),first=P[cur].ex[0],w=num(d[first.id][0].kg);
+  const d=draft(cur),first=exs(cur)[0],w=num(d[first.id][0].kg);
   const wd=d._warm=Array.isArray(d._warm)?d._warm:[false,false];
   const wl=w?['1 × 10 mit ca. '+fmt(Math.round(w*.5/STEP)*STEP)+' kg','1 × 5 mit ca. '+fmt(Math.round(w*.7/STEP)*STEP)+' kg']:['1 × 10 sehr leicht','1 × 5 etwas schwerer'];
-  $('warm').innerHTML='<b>Aufwärmsätze vor „'+esc(first.n)+'“</b><br>Nach 5–10 Min. Cardio. Abhaken startet die Pause. Diese Sätze zählen nicht zum Training.'+
+  $('warm').innerHTML='<b>Aufwärmsätze vor „'+esc(first.n)+'“</b><br>Nach 5–10 Min. Cardio. Nach dem letzten Aufwärmsatz startet die normale Pause bis zum ersten Arbeitssatz. Diese Sätze zählen nicht zum Training.'+
     '<div class="wrows">'+wl.map((t,i)=>'<div class="wrow'+(wd[i]?' done':'')+'"><span>'+t+'</span><button class="chk" data-warm="'+i+'" aria-pressed="'+!!wd[i]+'" aria-label="Aufwärmsatz '+(i+1)+' erledigt">✓</button></div>').join('')+'</div>';
-  $('list').innerHTML=P[cur].ex.map(e=>{
+  $('list').innerHTML=exs(cur).map((e,si)=>{const slot=P[cur].slots[si];
     const l=last(e.id),up=shouldUp(e,l),sets=d[e.id],nd=sets.filter(s=>s.done).length;
     const tgt=sets.length+' × '+(e.lo===e.hi?e.lo:e.lo+'–'+e.hi)+' Wdh.';
     const meta=l?'Zuletzt am '+esc(deDate(l.date)):'Erstes Mal – starte mit leichtem Gewicht.';
     return '<article class="ex'+(nd===sets.length?' full':'')+'" data-id="'+e.id+'"><div class="exh"><h2>'+esc(e.n)+'</h2><span class="cnt">'+nd+'/'+sets.length+'</span></div>'+
-    '<p class="meta">'+tgt+' · '+meta+'</p>'+(up?'<span class="hint">↑ +2,5 kg – letztes Mal alle Wdh. geschafft</span>':(l&&l.sets.some(s=>num(s.r)!=null&&num(s.r)<e.lo)?'<span class="hint warn">Letztes Mal unter '+e.lo+' Wdh. – Gewicht halten, erst die Wdh. schaffen</span>':''))+
-    '<div class="rows"><div class="rh"><span></span><span>Gewicht</span><span>Wdh.</span><span></span></div>'+sets.map((s,i)=>{
+    '<p class="meta">'+tgt+' · '+meta+'</p>'+(up?'<span class="hint">↑ +'+fmt(e.step||STEP)+' kg – letztes Mal alle Wdh. geschafft</span>':(l&&l.sets.some(s=>num(s.r)!=null&&num(s.r)<e.lo)?'<span class="hint warn">Letztes Mal unter '+e.lo+' Wdh. – Gewicht halten, erst die Wdh. schaffen</span>':''))+
+    '<div class="rows"><div class="rh"><span></span><span>Gewicht (kg)</span><span>Wdh.</span><span></span></div>'+sets.map((s,i)=>{
       const ls=l&&l.sets[i],prev=ls?fmt(num(ls.kg))+' × '+fmt(num(ls.r)):'';
       const ph=ls&&num(ls.r)!=null?(up?e.lo:num(ls.r)):e.lo;
       return '<div class="row'+(s.done?' done':'')+'"><span class="n">Satz '+(i+1)+(prev?'<small>vorher '+esc(prev)+'</small>':'')+'</span>'+
-      '<label><input inputmode="decimal" data-e="'+e.id+'" data-i="'+i+'" data-f="kg" value="'+esc(s.kg)+'" placeholder="0" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Gewicht"><span>kg</span></label>'+
-      '<label><input inputmode="numeric" data-e="'+e.id+'" data-i="'+i+'" data-f="r" value="'+esc(s.r)+'" placeholder="'+ph+'" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Wiederholungen"><span>Wdh</span></label>'+
+      '<div class="kgs"><button class="st" data-kgs="-1" data-e="'+e.id+'" data-i="'+i+'" aria-label="'+fmt(e.step||STEP)+' kg weniger">−</button><input inputmode="decimal" data-e="'+e.id+'" data-i="'+i+'" data-f="kg" value="'+esc(s.kg)+'" placeholder="0" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Gewicht in kg"><button class="st" data-kgs="1" data-e="'+e.id+'" data-i="'+i+'" aria-label="'+fmt(e.step||STEP)+' kg mehr">+</button></div>'+
+      '<label><input inputmode="numeric" data-e="'+e.id+'" data-i="'+i+'" data-f="r" value="'+esc(s.r)+'" placeholder="'+ph+'" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Wiederholungen"></label>'+
       '<button class="chk" data-e="'+e.id+'" data-i="'+i+'" aria-pressed="'+s.done+'" aria-label="Satz '+(i+1)+' erledigt">✓</button></div>'}).join('')+'</div>'+
     '<div class="adj"><button class="sec tbtn" data-pick="'+e.id+'" aria-expanded="'+(pickEx===e.id)+'">⏱ Pause '+mmss(restOf(e.id))+'</button><button class="sec" data-add="'+e.id+'">+ Satz</button>'+(sets.length>1?'<button class="sec" data-rem="'+e.id+'">− Satz</button>':'')+'</div>'+
     (pickEx===e.id?pickerHTML():'')+
-    '<details class="more"><summary>Technik &amp; Notizen</summary><ul>'+e.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+
+    '<details class="more"'+(swapOpen===si?' open':'')+'><summary>Technik, Notizen &amp; Übung tauschen</summary>'+(slot.length>1?'<div class="swap"><span>Übung tauschen:</span>'+slot.map(x=>'<button class="sec'+(x===e.id?' on':'')+'" data-swap="'+cur+si+'" data-to="'+x+'" aria-pressed="'+(x===e.id)+'">'+esc(T[x].n)+'</button>').join('')+'</div>':'')+'<ul>'+e.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+
     '<p><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.n.replace(/\(.*\)/,'')+' richtige Ausführung')+'" target="_blank" rel="noopener">Videos zur Ausführung ansehen ↗</a></p>'+
     '<textarea data-note="'+e.id+'" placeholder="Eigene Notiz, z. B. Sitzhöhe 4, Griff weit" aria-label="Notiz zu '+esc(e.n)+'">'+esc(S.notes[e.id]||'')+'</textarea></details></article>';
   }).join('');
@@ -352,9 +367,17 @@ $('warm').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-warm]');if(!b)return;
   unlockAudio();touch();const d=draft(cur);d._warm=Array.isArray(d._warm)?d._warm:[false,false];
   const i=+b.dataset.warm;d._warm[i]=!d._warm[i];save();render();
-  if(d._warm[i]&&S.cfg.auto){startTimer(WARMREST,'warm');try{$('timer').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}
+  const f=exs(cur)[0];
+  if(d._warm[i]&&d._warm.every(Boolean)&&S.cfg.auto){startTimer(restOf(f.id),f.id);try{$('timer').scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}
 });
 $('list').addEventListener('click',ev=>{
+  const ks=ev.target.closest('[data-kgs]');
+  if(ks){const e=EX[ks.dataset.e],s=draft(cur)[e.id][+ks.dataset.i],st=e.step||STEP;
+    let v=(num(s.kg)||0)+(+ks.dataset.kgs)*st;v=Math.max(0,Math.round(v/st*1e3)/1e3*st);s.kg=fmt(Math.round(v*100)/100);touch();save();
+    const inp=ks.parentElement.querySelector('input');if(inp)inp.value=s.kg;return}
+  const sw=ev.target.closest('[data-swap]');
+  if(sw){S.cfg.choice=S.cfg.choice||{};S.cfg.choice[sw.dataset.swap]=sw.dataset.to;swapOpen=+sw.dataset.swap.slice(1);save();
+    const y=sw.closest('.ex').getBoundingClientRect().top;render();swapOpen=null;const c=document.querySelectorAll('.ex')[+sw.dataset.swap.slice(1)];if(c)window.scrollBy(0,c.getBoundingClientRect().top-y);return}
   const pk=ev.target.closest('[data-pick],[data-pickok],[data-pickx],[data-pstep]');
   if(pk){
     if(pk.dataset.pick){pickEx=pickEx===pk.dataset.pick?null:pk.dataset.pick;pick=restOf(pk.dataset.pick)}
@@ -378,13 +401,13 @@ $('list').addEventListener('click',ev=>{
   save();
   const y=b.getBoundingClientRect().top;render();
   const nb=document.querySelector('.chk[data-e="'+e.id+'"][data-i="'+i+'"]');if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y)}
-  if(s.done&&S.cfg.auto){const allDone=P[cur].ex.every(x=>draft(cur)[x.id].every(z=>z.done));if(allDone){stopTimer();$('msg').textContent='Alle Sätze geschafft – tippe auf „Training abschließen“.'}else{startTimer(restOf(e.id),e.id);try{$('timer').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}}
+  if(s.done&&S.cfg.auto){const allDone=exs(cur).every(x=>draft(cur)[x.id].every(z=>z.done));if(allDone){stopTimer();$('msg').textContent='Alle Sätze geschafft – tippe auf „Training abschließen“.'}else{startTimer(restOf(e.id),e.id);try{$('timer').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}}
 });
 for(const k of ['A','B'])$('t'+k).addEventListener('click',()=>{cur=k;render();$('msg').textContent=''});
 
 $('fin').addEventListener('click',()=>{
   const d=draft(cur),ex={};
-  for(const e of P[cur].ex){const sets=d[e.id].filter(s=>s.done||num(s.r)!=null).map(s=>({kg:num(s.kg),r:num(s.r)}));if(sets.length)ex[e.id]=sets}
+  for(const e of exs(cur)){const sets=d[e.id].filter(s=>s.done||num(s.r)!=null).map(s=>({kg:num(s.kg),r:num(s.r)}));if(sets.length)ex[e.id]=sets}
   if(!Object.keys(ex).length){$('msg').textContent='Trag mindestens einen Satz ein oder hake ihn ab.';return}
   const prs=[];
   for(const id in ex){const old=best(id),now=Math.max(...ex[id].map(s=>s.kg??0));if(old!=null&&now>old)prs.push(EX[id].n+' '+fmt(now)+' kg')}
@@ -412,7 +435,7 @@ $('hist').addEventListener('click',ev=>{
 /* Einstellungen */
 const sw=(id,key)=>{const b=$(id);const upd=()=>{b.setAttribute('aria-pressed',!!S.cfg[key]);b.textContent=S.cfg[key]?'An':'Aus'};upd();b.addEventListener('click',()=>{S.cfg[key]=!S.cfg[key];save();upd();if(key==='snd'&&S.cfg.snd){unlockAudio();beep(1)}})};
 sw('snd','snd');sw('vib','vib');sw('auto','auto');
-function resize(){const n=nSets();for(const p of ['A','B']){const d=S.draft[p];if(!d)continue;for(const e of P[p].ex){const a=d[e.id];if(!Array.isArray(a))continue;
+function resize(){const n=nSets();for(const p of ['A','B']){const d=S.draft[p];if(!d)continue;for(const e of exs(p)){const a=d[e.id];if(!Array.isArray(a))continue;
   while(a.length<n){const l=a[a.length-1];a.push({kg:l?l.kg:'',r:'',done:false})}
   while(a.length>n&&!a[a.length-1].done&&a[a.length-1].r==='')a.pop()}}}
 $('nsets').value=String(nSets());$('nsets').addEventListener('change',()=>{S.cfg.sets=+$('nsets').value;resize();save();render()});
@@ -446,7 +469,7 @@ function stopTimer(){clearInterval(tick);$('timer').style.display='none'}
 $('plus').addEventListener('click',()=>{if(endAt<=Date.now())startTimer(15);else{endAt+=15000;total+=15;showT()}});
 $('minus').addEventListener('click',()=>{endAt-=15000;showT()});
 $('stop').addEventListener('click',()=>{stopTimer();
-  const d=draft(cur),ex=P[cur].ex,i=tEx==='warm'?-1:ex.findIndex(x=>x.id===tEx);
+  const d=draft(cur),ex=exs(cur),i=tEx==='warm'?-1:ex.findIndex(x=>x.id===tEx);
   if(tEx==='warm'?Array.isArray(d._warm)&&d._warm.every(Boolean):(i>=0&&d[tEx].every(s=>s.done))){const nx=ex.slice(i+1).find(x=>!d[x.id].every(s=>s.done));const c=nx&&document.querySelector('.ex[data-id="'+nx.id+'"]');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* Sicherung */
