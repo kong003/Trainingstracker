@@ -20,7 +20,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#111214);--card:light-dark(#fff,#1b1c20);--ink:light-dark(#16171a,#f1efe9);--mut:light-dark(#5d5f66,#a2a4ab);--line:light-dark(#e2e0d9,#2c2e33);--band:#16171a;--red:#d62e2e;--ok:#1f8a4c;--okbg:light-dark(#e7f5ec,#163322);--oktx:light-dark(#145c32,#8fe0ae);--field:light-dark(#f4f3ef,#24262b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 button,select{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px}
 button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -84,6 +84,7 @@ header h1{font-size:40px;letter-spacing:.01em}
 .chk{width:52px;height:48px;padding:0;background:var(--field);border:1px solid var(--line);color:var(--mut);font-size:22px}
 .chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .row.done input{opacity:.65}
+.adj{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.adj button{flex:1;min-height:44px;font-size:15px}.rsel{flex:1.4;min-width:9em;background:var(--field);color:var(--ink);border:1px solid var(--line);font-size:16px;font-weight:600;padding:0 10px}
 .more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .more summary{font-size:15px;font-weight:600;color:var(--mut);cursor:pointer;min-height:36px;display:flex;align-items:center}
 .more ul{margin:4px 0 8px;padding-left:1.2em;font-size:15px}
@@ -147,9 +148,9 @@ details.box ul{padding-left:1.2em;margin:0}
   <section>
     <h2>Einstellungen &amp; Tipps</h2>
     <details class="box">
-      <summary>Pausentimer</summary>
+      <summary>Sätze &amp; Timer</summary>
       <div>
-        <div class="set"><span>Pause nach jedem Satz</span><select id="rest"><option value="60">60 s</option><option value="90">90 s</option><option value="120">2 min</option><option value="150">2,5 min</option></select></div>
+        <div class="set"><span>Sätze pro Übung</span><select id="nsets"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
         <div class="set"><span>Ton am Ende der Pause</span><button class="sw" id="snd" aria-pressed="true">An</button></div>
         <div class="set"><span>Vibration (Android)</span><button class="sw" id="vib" aria-pressed="true">An</button></div>
         <div class="set"><span>Timer automatisch starten</span><button class="sw" id="auto" aria-pressed="true">An</button></div>
@@ -160,7 +161,8 @@ details.box ul{padding-left:1.2em;margin:0}
       <div><ul>
         <li><b>Aufwärmen:</b> 5–10 Min. Rad oder Crosstrainer, dann die Aufwärmsätze oben bei der ersten Übung.</li>
         <li><b>Gewicht:</b> so wählen, dass nach dem Satz noch 2–3 saubere Wiederholungen möglich wären.</li>
-        <li><b>Steigern:</b> Schaffst du in allen Sätzen die obere Wiederholungszahl, schlägt die App beim nächsten Mal +2,5 kg vor.</li>
+        <li><b>Steigern:</b> Die Satzzahl stellst du hier oben ein (zum Wiedereinstieg reichen 2), einzelne Sätze kannst du per „+ Satz“ ergänzen. Schaffst du in allen Sätzen die obere Wiederholungszahl, schlägt die App beim nächsten Mal +2,5 kg vor.</li>
+        <li><b>Pausen:</b> Jede Übung hat ihre eigene Pausenzeit (Auswahl unter den Sätzen). Große Übungen wie Beinpresse und Kreuzheben brauchen eher 2 Minuten, die anderen 60–90 Sekunden.</li>
         <li><b>Rhythmus:</b> 3 Einheiten pro Woche, A und B im Wechsel, mindestens ein Ruhetag dazwischen.</li>
         <li><b>Technik vor Gewicht:</b> Unter jeder Übung findest du kurze Hinweise und ein Video-Link.</li>
         <li><b>Schmerz ist ein Stoppsignal:</b> Ziehen im Muskel ist normal, stechender Schmerz im Gelenk oder Rücken nicht.</li>
@@ -181,7 +183,7 @@ details.box ul{padding-left:1.2em;margin:0}
 </main>
 
 <style>
-#timer{position:fixed;left:0;right:0;bottom:0;background:var(--band);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:5;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+#timer{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:var(--band);color:#fff;padding:10px 12px;display:none}
 #timer .wrap{display:flex;align-items:center;gap:8px;padding:0}
 #tt{font-family:"Barlow Condensed";font-weight:700;font-size:34px;flex:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 #tt small{font-size:15px;font-weight:600;color:#b9bbc1;margin-left:6px}
@@ -195,18 +197,20 @@ details.box ul{padding-left:1.2em;margin:0}
 {
 const P={
   A:{ex:[
-    {id:'lp',n:'Beinpresse',lo:10,hi:12,tips:['Füße schulterbreit mittig auf die Platte, Knie zeigen in Richtung Fußspitzen.','Nur so tief, wie der Po fest am Polster bleibt.','Oben die Knie nicht ganz durchdrücken.']},
-    {id:'cp',n:'Brustpresse oder Bankdrücken',lo:10,hi:12,tips:['Sitz so einstellen, dass die Griffe auf Brusthöhe sind.','Schulterblätter nach hinten-unten ziehen und dort lassen.','Langsam zurück, das Gewicht zwischen den Wiederholungen nicht ablegen.']},
-    {id:'lat',n:'Latzug zur Brust',lo:10,hi:12,tips:['Brust raus, leicht nach hinten lehnen.','Stange zur oberen Brust ziehen, Ellbogen zeigen nach unten.','Nie hinter den Kopf ziehen, langsam nach oben zurück.']}
+    {id:'lp',rest:120,n:'Beinpresse',lo:10,hi:12,tips:['Füße schulterbreit mittig auf die Platte, Knie zeigen in Richtung Fußspitzen.','Nur so tief, wie der Po fest am Polster bleibt.','Oben die Knie nicht ganz durchdrücken.']},
+    {id:'cp',rest:90,n:'Brustpresse oder Bankdrücken',lo:10,hi:12,tips:['Sitz so einstellen, dass die Griffe auf Brusthöhe sind.','Schulterblätter nach hinten-unten ziehen und dort lassen.','Langsam zurück, das Gewicht zwischen den Wiederholungen nicht ablegen.']},
+    {id:'lat',rest:90,n:'Latzug zur Brust',lo:10,hi:12,tips:['Brust raus, leicht nach hinten lehnen.','Stange zur oberen Brust ziehen, Ellbogen zeigen nach unten.','Nie hinter den Kopf ziehen, langsam nach oben zurück.']}
   ]},
   B:{ex:[
-    {id:'rdl',n:'Rumänisches Kreuzheben (Kurzhanteln)',lo:10,hi:10,tips:['Hanteln eng an den Beinen führen, Knie leicht gebeugt.','Hüfte nach hinten schieben, Rücken bleibt gerade.','Nur so weit runter, bis du hinten im Oberschenkel Zug spürst.']},
-    {id:'sp',n:'Schulterdrücken',lo:10,hi:12,tips:['Bauch und Po anspannen, kein Hohlkreuz.','Gewicht über den Kopf drücken, Ellbogen leicht vor dem Körper.','Unten bis etwa Kinnhöhe absenken.']},
-    {id:'row',n:'Rudern am Kabel (sitzend)',lo:10,hi:12,tips:['Aufrecht sitzen, Brust raus.','Griff zum Bauch ziehen und die Schulterblätter zusammendrücken.','Ohne Schwung aus dem Oberkörper arbeiten.']}
+    {id:'rdl',rest:120,n:'Rumänisches Kreuzheben (Kurzhanteln)',lo:10,hi:10,tips:['Hanteln eng an den Beinen führen, Knie leicht gebeugt.','Hüfte nach hinten schieben, Rücken bleibt gerade.','Nur so weit runter, bis du hinten im Oberschenkel Zug spürst.']},
+    {id:'sp',rest:90,n:'Schulterdrücken',lo:10,hi:12,tips:['Bauch und Po anspannen, kein Hohlkreuz.','Gewicht über den Kopf drücken, Ellbogen leicht vor dem Körper.','Unten bis etwa Kinnhöhe absenken.']},
+    {id:'row',rest:90,n:'Rudern am Kabel (sitzend)',lo:10,hi:12,tips:['Aufrecht sitzen, Brust raus.','Griff zum Bauch ziehen und die Schulterblätter zusammendrücken.','Ohne Schwung aus dem Oberkörper arbeiten.']}
   ]}
 };
 const ALL=[...P.A.ex,...P.B.ex],EX=Object.fromEntries(ALL.map(e=>[e.id,e]));
-const SETS=4,KEY='ganzkoerper-v1',STEP=2.5;
+const KEY='ganzkoerper-v1',STEP=2.5;
+const restOf=id=>{const v=S.cfg.restEx&&+S.cfg.restEx[id];return v>0?v:(EX[id]&&EX[id].rest)||90};
+const nSets=()=>Math.min(8,Math.max(1,+S.cfg.sets||2));
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -217,7 +221,7 @@ const num=v=>{if(v==null||v==='')return null;const x=parseFloat(String(v).replac
 const fmt=x=>x==null||x===''?'–':String(Math.round(x*100)/100).replace('.',',');
 const mmss=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
 
-let S={draft:{},hist:[],notes:{},cfg:{rest:90,snd:true,vib:true,auto:true}};
+let S={draft:{},hist:[],notes:{},cfg:{rest:90,snd:true,vib:true,auto:true,sets:2}};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.hist)){S.hist=o.hist.filter(h=>h&&typeof h==='object');S.draft=o.draft&&typeof o.draft==='object'?o.draft:{};S.notes=o.notes&&typeof o.notes==='object'?o.notes:{};Object.assign(S.cfg,o.cfg||{})}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('warn').style.display='block'}}
 try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){$('warn').style.display='block'}
@@ -227,10 +231,10 @@ let cur=S.draft.active&&P[S.draft.active]?S.draft.active:nextPlan();
 
 function last(id){for(const h of S.hist){if(h.ex&&Array.isArray(h.ex[id])&&h.ex[id].length)return{date:h.date,sets:h.ex[id]}}return null}
 function best(id,skip){let b=null;S.hist.forEach((h,i)=>{if(i===skip||!h.ex||!Array.isArray(h.ex[id]))return;for(const s of h.ex[id]){const k=num(s.kg);if(k!=null&&(b==null||k>b))b=k}});return b}
-function shouldUp(e,l){return !!l&&l.sets.length>=SETS&&l.sets.every(s=>num(s.r)!=null&&num(s.r)>=e.hi)}
+function shouldUp(e,l){return !!l&&l.sets.length>=nSets()&&l.sets.every(s=>num(s.r)!=null&&num(s.r)>=e.hi)}
 function draft(p){
   if(!S.draft[p]){const d={};for(const e of P[p].ex){const l=last(e.id),up=shouldUp(e,l);
-    d[e.id]=Array.from({length:SETS},(_,i)=>{const ls=l&&(l.sets[i]||l.sets[l.sets.length-1]);let kg=ls?num(ls.kg):null;if(kg!=null&&up)kg+=STEP;return{kg:kg==null?'':fmt(kg),r:'',done:false}})}
+    d[e.id]=Array.from({length:nSets()},(_,i)=>{const ls=l&&(l.sets[i]||l.sets[l.sets.length-1]);let kg=ls?num(ls.kg):null;if(kg!=null&&up)kg+=STEP;return{kg:kg==null?'':fmt(kg),r:'',done:false}})}
     S.draft[p]=d}
   return S.draft[p];
 }
@@ -245,13 +249,14 @@ function render(){
   $('next').innerHTML='Heute dran: <b>Plan '+nextPlan()+'</b>'+(S.hist.length?' · zuletzt am '+esc(deDate(S.hist[0].date)):'');
   for(const k of ['A','B'])$('t'+k).setAttribute('aria-pressed',k===cur);
   renderWeek();
+  document.body.appendChild($('timer'));
   const d=draft(cur),first=P[cur].ex[0],w=num(d[first.id][0].kg);
   $('warm').innerHTML='<b>Aufwärmsätze vor „'+esc(first.n)+'“</b><br>'+(w?'1 × 10 mit ca. '+fmt(Math.round(w*.5/STEP)*STEP)+' kg, dann 1 × 5 mit ca. '+fmt(Math.round(w*.7/STEP)*STEP)+' kg. Diese Sätze nicht eintragen.':'Nach 5–10 Min. Cardio: 1 × 10 mit sehr leichtem Gewicht, dann 1 × 5 etwas schwerer. Diese Sätze nicht eintragen.');
   $('list').innerHTML=P[cur].ex.map(e=>{
     const l=last(e.id),up=shouldUp(e,l),sets=d[e.id],nd=sets.filter(s=>s.done).length;
-    const tgt=SETS+' × '+(e.lo===e.hi?e.lo:e.lo+'–'+e.hi)+' Wdh.';
+    const tgt=sets.length+' × '+(e.lo===e.hi?e.lo:e.lo+'–'+e.hi)+' Wdh.';
     const meta=l?'Zuletzt am '+esc(deDate(l.date)):'Erstes Mal – starte mit leichtem Gewicht.';
-    return '<article class="ex'+(nd===SETS?' full':'')+'"><div class="exh"><h2>'+esc(e.n)+'</h2><span class="cnt">'+nd+'/'+SETS+'</span></div>'+
+    return '<article class="ex'+(nd===sets.length?' full':'')+'" data-id="'+e.id+'"><div class="exh"><h2>'+esc(e.n)+'</h2><span class="cnt">'+nd+'/'+sets.length+'</span></div>'+
     '<p class="meta">'+tgt+' · '+meta+'</p>'+(up?'<span class="hint">↑ +2,5 kg – letztes Mal alle Wdh. geschafft</span>':'')+
     '<div class="rows"><div class="rh"><span></span><span>Gewicht</span><span>Wdh.</span><span></span></div>'+sets.map((s,i)=>{
       const ls=l&&l.sets[i],prev=ls?fmt(num(ls.kg))+' × '+fmt(num(ls.r)):'';
@@ -260,11 +265,12 @@ function render(){
       '<label><input inputmode="decimal" data-e="'+e.id+'" data-i="'+i+'" data-f="kg" value="'+esc(s.kg)+'" placeholder="0" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Gewicht"><span>kg</span></label>'+
       '<label><input inputmode="numeric" data-e="'+e.id+'" data-i="'+i+'" data-f="r" value="'+esc(s.r)+'" placeholder="'+ph+'" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Wiederholungen"><span>Wdh</span></label>'+
       '<button class="chk" data-e="'+e.id+'" data-i="'+i+'" aria-pressed="'+s.done+'" aria-label="Satz '+(i+1)+' erledigt">✓</button></div>'}).join('')+'</div>'+
+    '<div class="adj"><select class="rsel" data-rest="'+e.id+'" aria-label="Pausenzeit für '+esc(e.n)+'">'+[30,45,60,75,90,105,120,150,180,240].map(s=>'<option value="'+s+'"'+(s===restOf(e.id)?' selected':'')+'>Pause '+(s<60?s+' s':mmss(s))+'</option>').join('')+'</select><button class="sec" data-add="'+e.id+'">+ Satz</button>'+(sets.length>1?'<button class="sec" data-rem="'+e.id+'">− Satz</button>':'')+'</div>'+
     '<details class="more"><summary>Technik &amp; Notizen</summary><ul>'+e.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+
     '<p><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.n.replace(/\(.*\)/,'')+' richtige Ausführung')+'" target="_blank" rel="noopener">Videos zur Ausführung ansehen ↗</a></p>'+
     '<textarea data-note="'+e.id+'" placeholder="Eigene Notiz, z. B. Sitzhöhe 4, Griff weit" aria-label="Notiz zu '+esc(e.n)+'">'+esc(S.notes[e.id]||'')+'</textarea></details></article>';
   }).join('');
-  renderProg();renderHist();renderExp();showDur();
+  renderProg();renderHist();renderExp();showDur();placeTimer();
 }
 
 function renderProg(){
@@ -297,6 +303,7 @@ function showDur(){
 }
 setInterval(showDur,1000);
 
+$('list').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.rest){S.cfg.restEx=S.cfg.restEx||{};S.cfg.restEx[t.dataset.rest]=+t.value;save()}});
 $('list').addEventListener('input',ev=>{
   const t=ev.target;
   if(t.dataset.note){S.notes[t.dataset.note]=t.value;save();return}
@@ -304,6 +311,10 @@ $('list').addEventListener('input',ev=>{
   touch();draft(cur)[t.dataset.e][+t.dataset.i][t.dataset.f]=t.value;save();
 });
 $('list').addEventListener('click',ev=>{
+  const ad=ev.target.closest('[data-add],[data-rem]');
+  if(ad){const id=ad.dataset.add||ad.dataset.rem,arr=draft(cur)[id];
+    if(ad.dataset.add){const lastS=arr[arr.length-1];arr.push({kg:lastS?lastS.kg:'',r:'',done:false})}else if(arr.length>1)arr.pop();
+    save();const y=ad.getBoundingClientRect().top;render();const nb=document.querySelector('[data-'+(ad.dataset.add?'add':'rem')+'="'+id+'"]')||document.querySelector('[data-add="'+id+'"]');if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return}
   const b=ev.target.closest('.chk');if(!b)return;
   unlockAudio();
   const e=EX[b.dataset.e],sets=draft(cur)[e.id],i=+b.dataset.i,s=sets[i];
@@ -315,7 +326,7 @@ $('list').addEventListener('click',ev=>{
   save();
   const y=b.getBoundingClientRect().top;render();
   const nb=document.querySelector('.chk[data-e="'+e.id+'"][data-i="'+i+'"]');if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y)}
-  if(s.done&&S.cfg.auto){const allDone=P[cur].ex.every(x=>draft(cur)[x.id].every(z=>z.done));if(allDone){stopTimer();$('msg').textContent='Alle Sätze geschafft – tippe auf „Training abschließen“.'}else startTimer(S.cfg.rest)}
+  if(s.done&&S.cfg.auto){const allDone=P[cur].ex.every(x=>draft(cur)[x.id].every(z=>z.done));if(allDone){stopTimer();$('msg').textContent='Alle Sätze geschafft – tippe auf „Training abschließen“.'}else{startTimer(restOf(e.id),e.id);try{$('timer').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}}
 });
 for(const k of ['A','B'])$('t'+k).addEventListener('click',()=>{cur=k;render();$('msg').textContent=''});
 
@@ -349,7 +360,12 @@ $('hist').addEventListener('click',ev=>{
 /* Einstellungen */
 const sw=(id,key)=>{const b=$(id);const upd=()=>{b.setAttribute('aria-pressed',!!S.cfg[key]);b.textContent=S.cfg[key]?'An':'Aus'};upd();b.addEventListener('click',()=>{S.cfg[key]=!S.cfg[key];save();upd();if(key==='snd'&&S.cfg.snd){unlockAudio();beep(1)}})};
 sw('snd','snd');sw('vib','vib');sw('auto','auto');
-$('rest').value=String(S.cfg.rest);$('rest').addEventListener('change',()=>{S.cfg.rest=+$('rest').value;save()});
+function resize(){const n=nSets();for(const p of ['A','B']){const d=S.draft[p];if(!d)continue;for(const e of P[p].ex){const a=d[e.id];if(!Array.isArray(a))continue;
+  while(a.length<n){const l=a[a.length-1];a.push({kg:l?l.kg:'',r:'',done:false})}
+  while(a.length>n&&!a[a.length-1].done&&a[a.length-1].r==='')a.pop()}}}
+$('nsets').value=String(nSets());$('nsets').addEventListener('change',()=>{S.cfg.sets=+$('nsets').value;resize();save();render()});
+resize();
+
 
 /* Display wach halten */
 let lock=null;
@@ -364,7 +380,8 @@ function unlockAudio(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudi
 function beep(n){if(!ac||!S.cfg.snd)return;try{for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.28;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.start(t);o.stop(t+.22)}}catch(e){}}
 
 /* Pausentimer */
-let endAt=0,total=0,tick=null,rang=false;
+let endAt=0,total=0,tick=null,rang=false,tEx=null;
+function placeTimer(){const t=$('timer'),c=tEx&&document.querySelector('.ex[data-id="'+tEx+'"] .rows');if(c)c.after(t);else document.body.appendChild(t)}
 function showT(){
   const left=Math.ceil((endAt-Date.now())/1000);
   $('bar').style.width=(total?Math.max(0,Math.min(100,left/total*100)):0)+'%';
@@ -372,7 +389,7 @@ function showT(){
   else{$('tt').innerHTML='Los!<small>Nächster Satz</small>';$('timer').classList.add('end');
     if(!rang){rang=true;beep(3);if(S.cfg.vib)try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}}}
 }
-function startTimer(sec){total=sec;endAt=Date.now()+sec*1000;rang=false;$('timer').style.display='block';clearInterval(tick);tick=setInterval(showT,250);showT()}
+function startTimer(sec,ex){if(ex)tEx=ex;placeTimer();total=sec;endAt=Date.now()+sec*1000;rang=false;$('timer').style.display='block';clearInterval(tick);tick=setInterval(showT,250);showT()}
 function stopTimer(){clearInterval(tick);$('timer').style.display='none'}
 $('plus').addEventListener('click',()=>{if(endAt<=Date.now())startTimer(15);else{endAt+=15000;total+=15;showT()}});
 $('minus').addEventListener('click',()=>{endAt-=15000;showT()});

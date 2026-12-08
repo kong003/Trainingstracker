@@ -1,5 +1,5 @@
 // Einfacher Offline-Cache: die App funktioniert auch ohne Netz im Gym.
-const CACHE = 'ganzkoerper-v2';
+const CACHE = 'ganzkoerper-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {

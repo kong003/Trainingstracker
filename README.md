@@ -1,13 +1,14 @@
 # Ganzkörper-Training
 
-Eine schlanke Web-App fürs Handy, die einen Ganzkörperplan für Anfänger abbildet: zwei Einheiten (Plan A und B) mit je drei Übungen und vier Sätzen, im Wechsel dreimal pro Woche.
+Eine schlanke Web-App fürs Handy, die einen Ganzkörperplan für Anfänger abbildet: zwei Einheiten (Plan A und B) mit je drei Übungen und einstellbarer Satzzahl, im Wechsel dreimal pro Woche.
 
 ## Funktionen
 
 - **Plan A / B im Wechsel**: Die App zeigt an, welcher Plan heute dran ist.
 - **Vorausgefüllte Werte**: Das Gewicht vom letzten Mal steht schon drin, die Wiederholungen von damals stehen als „vorher“ daneben.
 - **Automatischer Steigerungsvorschlag**: Hast du beim letzten Mal in allen Sätzen die obere Wiederholungszahl geschafft, sind automatisch +2,5 kg eingetragen.
-- **Automatischer Pausentimer**: Er startet, sobald du einen Satz abhakst, und meldet sich mit Ton und Vibration. Mit ±15 s kannst du ihn anpassen, die Dauer stellst du in den Einstellungen ein.
+- **Automatischer Pausentimer** direkt in der Übungskarte: Er startet, sobald du einen Satz abhakst, und meldet sich mit Ton und Vibration. Die Pausenzeit stellst du pro Übung ein, mit ±15 s passt du sie spontan an.
+- **Satzzahl einstellbar** (Standard 2), dazu „+ Satz“ und „− Satz“ pro Übung.
 - **Schnelles Abhaken**: Ein Tipp auf ✓ übernimmt die vorgeschlagenen Wiederholungen. Das Gewicht wandert automatisch in die nächsten Sätze.
 - **Aufwärmsätze**: Für die erste Übung werden 50 % und 70 % des Arbeitsgewichts vorgeschlagen.
 - **Technik-Tipps, Video-Link und eigene Notizen** zu jeder Übung, zum Beispiel für die Sitzeinstellung.
