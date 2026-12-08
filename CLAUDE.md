@@ -12,8 +12,8 @@ Eine mobile Web-App für den Ganzkörper-Trainingsplan des Nutzers (Anfänger). 
 - **Maximal 3 Übungen pro Training** (ausdrücklicher Wunsch des Nutzers)
 - Satzzahl einstellbar (Einstellungen → „Sätze pro Übung“, 1–5, Standard **2**). Ursprünglich 4 Sätze. Zum Wiedereinstieg möchte der Nutzer derzeit nur 2 Sätze pro Übung. Pro Übung kann man mit „+ Satz“ / „− Satz“ in der laufenden Einheit abweichen.
 - Plan A: Beinpresse (10–12), Brustpresse oder Bankdrücken (10–12), Latzug zur Brust (10–12)
-- Plan B: Rumänisches Kreuzheben mit Kurzhanteln (10), Schulterdrücken (10–12), Rudern am Kabel sitzend (10–12)
-- Pause pro Übung einstellbar (Auswahl in der Übungskarte, gespeichert in `cfg.restEx`). Standard: Beinpresse und RDL 120 s, sonst 90 s.
+- Plan B: Rumänisches Kreuzheben mit Kurzhanteln (10; bewusst statt klassischem Kreuzheben, weil es für Anfänger leichter zu lernen ist; klassisches Kreuzheben kann später dazukommen), Schulterdrücken (10–12), Rudern am Kabel sitzend (10–12)
+- Pause pro Übung einstellbar: In der Übungskarte öffnet der Knopf „⏱ Pause“ eine Zeitauswahl mit zwei Scroll-Rädern (Minuten 0–9, Sekunden in 5er-Schritten, scroll-snap) und ±15 s. Gespeichert in `cfg.restEx`. Standard: Beinpresse und RDL 120 s, sonst 90 s.
 - Steigerung +2,5 kg, sobald in allen Sätzen die obere Wiederholungszahl erreicht ist
 
 ## Aufbau
@@ -42,7 +42,9 @@ Abgeleitet aus der Recherche zu Hevy und Strong, App-Store-Bewertungen und Featu
 - Aufwärmsätze (50 % und 70 %) für die erste Übung
 - Technik-Tipps, YouTube-Suchlink und eigene Notizen pro Übung
 - Trainingsdauer, Wochenziel 3/3, Rekordmeldung, Fortschrittskurve, Verlauf mit Löschen (Bestätigung durch zweiten Tipp)
-- Display wach halten (Wake Lock API)
+- Display wach halten (Wake Lock API), schaltet sich beim ersten Satz einer Einheit automatisch ein
+- Hinweis „Gewicht halten“, wenn beim letzten Mal ein Satz unter der unteren Wiederholungszahl lag
+- „Weiter“ im Timer springt zur nächsten offenen Übung, wenn die aktuelle fertig ist
 - **Bewusst weggelassen:** Hantelscheiben-Rechner und Übungsbibliothek. Der Plan läuft fast nur an Maschinen und mit Kurzhanteln, das wäre unnötiger Ballast für Anfänger.
 
 ## Hosting
@@ -63,6 +65,8 @@ Abgeleitet aus der Recherche zu Hevy und Strong, App-Store-Bewertungen und Featu
 | 2026-12-08 | Satzzahl einstellbar, Standard 2 Sätze (Wiedereinstieg ins Training), + Satz / − Satz pro Übung |
 | 2026-12-08 | Pausentimer aus der festen Leiste unten in die jeweilige Übungskarte verschoben |
 | 2026-12-08 | Pausenzeit pro Übung statt einer globalen Zeit, die globale Einstellung entfällt (alter Wert `cfg.rest` wird ignoriert) |
+| 2026-12-08 | Dropdown für die Pausenzeit durch Scroll-Räder ersetzt (Nutzer fand das Dropdown merkwürdig) |
+| 2026-12-08 | Eigene Verbesserungen: Wake Lock automatisch, Hinweis bei verfehlten Wdh., Sprung zur nächsten Übung |
 
 ## Regeln für die Weiterarbeit
 

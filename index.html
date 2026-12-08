@@ -56,7 +56,7 @@ header h1{font-size:40px;letter-spacing:.01em}
     </div>
     <div class="status">
       <span class="grow" id="dur">Training noch nicht gestartet</span>
-      <button class="pill" id="wake" aria-pressed="false">Display an lassen</button>
+      <button class="pill" id="wake" aria-pressed="false" title="Schaltet sich beim ersten Satz automatisch ein">Display an lassen</button>
     </div>
   </div>
 </header>
@@ -71,6 +71,7 @@ header h1{font-size:40px;letter-spacing:.01em}
 .ex h2{font-size:26px}
 .cnt{font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:var(--mut);white-space:nowrap}
 .meta{color:var(--mut);font-size:15px;margin:4px 0 0}
+.hint.warn{background:light-dark(#fff3d6,#3a2e12);color:light-dark(#7a5200,#f3cf7a)}
 .hint{display:inline-block;margin-top:8px;background:var(--okbg);color:var(--oktx);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
 .rows{margin-top:12px;display:grid;gap:8px}
 .rh,.row{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr) 52px;gap:8px;align-items:center}
@@ -84,7 +85,19 @@ header h1{font-size:40px;letter-spacing:.01em}
 .chk{width:52px;height:48px;padding:0;background:var(--field);border:1px solid var(--line);color:var(--mut);font-size:22px}
 .chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .row.done input{opacity:.65}
-.adj{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.adj button{flex:1;min-height:44px;font-size:15px}.rsel{flex:1.4;min-width:9em;background:var(--field);color:var(--ink);border:1px solid var(--line);font-size:16px;font-weight:600;padding:0 10px}
+.adj{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.adj button{flex:1;min-height:44px;font-size:15px;white-space:nowrap;padding:0 10px}.tbtn{flex:1.6!important;font-variant-numeric:tabular-nums}.tbtn[aria-expanded=true]{border-color:var(--red)}
+.picker{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--field)}
+.picker p{margin:0 0 8px;text-align:center;font-size:14px;color:var(--mut)}
+.wheels{position:relative;display:flex;justify-content:center;align-items:center;gap:4px}
+.wheels::before{content:'';position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.wheel{position:relative;height:132px;width:76px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:44px 0;text-align:center;font:700 30px/44px "Barlow Condensed",sans-serif;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);touch-action:pan-y}
+.wheel::-webkit-scrollbar{display:none}
+.wheel div{height:44px;scroll-snap-align:center;cursor:pointer;font-variant-numeric:tabular-nums}
+.wheels .c{position:relative;font:700 30px "Barlow Condensed",sans-serif}
+.wheels small{position:relative;font-size:13px;color:var(--mut);width:2.2em}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pbtns button{min-height:44px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pbtns .ok{background:var(--red);border-color:var(--red);color:#fff}
 .more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .more summary{font-size:15px;font-weight:600;color:var(--mut);cursor:pointer;min-height:36px;display:flex;align-items:center}
 .more ul{margin:4px 0 8px;padding-left:1.2em;font-size:15px}
@@ -162,7 +175,7 @@ details.box ul{padding-left:1.2em;margin:0}
         <li><b>Aufwärmen:</b> 5–10 Min. Rad oder Crosstrainer, dann die Aufwärmsätze oben bei der ersten Übung.</li>
         <li><b>Gewicht:</b> so wählen, dass nach dem Satz noch 2–3 saubere Wiederholungen möglich wären.</li>
         <li><b>Steigern:</b> Die Satzzahl stellst du hier oben ein (zum Wiedereinstieg reichen 2), einzelne Sätze kannst du per „+ Satz“ ergänzen. Schaffst du in allen Sätzen die obere Wiederholungszahl, schlägt die App beim nächsten Mal +2,5 kg vor.</li>
-        <li><b>Pausen:</b> Jede Übung hat ihre eigene Pausenzeit (Auswahl unter den Sätzen). Große Übungen wie Beinpresse und Kreuzheben brauchen eher 2 Minuten, die anderen 60–90 Sekunden.</li>
+        <li><b>Pausen:</b> Jede Übung hat ihre eigene Pausenzeit. Tippe unter den Sätzen auf „⏱ Pause“ und stelle Minuten und Sekunden mit den Rädern ein. Große Übungen wie Beinpresse und Kreuzheben brauchen eher 2 Minuten, die anderen 60–90 Sekunden.</li>
         <li><b>Rhythmus:</b> 3 Einheiten pro Woche, A und B im Wechsel, mindestens ein Ruhetag dazwischen.</li>
         <li><b>Technik vor Gewicht:</b> Unter jeder Übung findest du kurze Hinweise und ein Video-Link.</li>
         <li><b>Schmerz ist ein Stoppsignal:</b> Ziehen im Muskel ist normal, stechender Schmerz im Gelenk oder Rücken nicht.</li>
@@ -238,7 +251,26 @@ function draft(p){
     S.draft[p]=d}
   return S.draft[p];
 }
-function touch(){if(S.draft.active!==cur){S.draft.active=cur;S.draft.start=Date.now()}else if(!S.draft.start)S.draft.start=Date.now()}
+function touch(){let fresh=false;if(S.draft.active!==cur){S.draft.active=cur;S.draft.start=Date.now();fresh=true}else if(!S.draft.start){S.draft.start=Date.now();fresh=true}
+  if(fresh&&'wakeLock' in navigator&&$('wake').getAttribute('aria-pressed')!=='true')wakeOn()}
+
+/* Zeitauswahl mit Scroll-Rädern */
+const IH=44,MINS=[...Array(10).keys()],SECS=[...Array(12).keys()].map(i=>i*5);
+let pickEx=null,pick=90,wt=null;
+function pickerHTML(){return '<div class="picker" role="group" aria-label="Pausenzeit wählen"><p>Minuten und Sekunden scrollen</p><div class="wheels">'+
+  '<div class="wheel" data-w="m" tabindex="0" aria-label="Minuten">'+MINS.map(m=>'<div data-v="'+m+'">'+m+'</div>').join('')+'</div><small>min</small>'+
+  '<span class="c">:</span>'+
+  '<div class="wheel" data-w="s" tabindex="0" aria-label="Sekunden">'+SECS.map(s=>'<div data-v="'+s+'">'+pad(s)+'</div>').join('')+'</div><small>s</small></div>'+
+  '<div class="pbtns"><button data-pstep="-15">−15 s</button><button data-pstep="15">+15 s</button><button data-pickx="1">Abbrechen</button><button class="ok" data-pickok="1">Übernehmen</button></div></div>'}
+function setWheels(smooth){const m=document.querySelector('.wheel[data-w=m]'),s=document.querySelector('.wheel[data-w=s]');if(!m||!s)return;
+  const b=smooth?'smooth':'instant';m.scrollTo({top:Math.min(9,Math.floor(pick/60))*IH,behavior:b});s.scrollTo({top:Math.round((pick%60)/5)*IH,behavior:b})}
+function bindWheels(){document.querySelectorAll('.wheel').forEach(w=>{
+  w.addEventListener('scroll',()=>{clearTimeout(wt);wt=setTimeout(readWheels,90)},{passive:true});
+  w.addEventListener('click',ev=>{const d=ev.target.closest('[data-v]');if(d)w.scrollTo({top:[...w.children].indexOf(d)*IH,behavior:'smooth'})});
+  w.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();w.scrollBy({top:ev.key==='ArrowDown'?IH:-IH,behavior:'smooth'})}});
+});setWheels(false)}
+function readWheels(){const m=document.querySelector('.wheel[data-w=m]'),s=document.querySelector('.wheel[data-w=s]');if(!m||!s)return;
+  const mi=Math.max(0,Math.min(MINS.length-1,Math.round(m.scrollTop/IH))),si=Math.max(0,Math.min(SECS.length-1,Math.round(s.scrollTop/IH)));pick=MINS[mi]*60+SECS[si]}
 
 function renderWeek(){
   const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));const mon=ds(d);
@@ -257,7 +289,7 @@ function render(){
     const tgt=sets.length+' × '+(e.lo===e.hi?e.lo:e.lo+'–'+e.hi)+' Wdh.';
     const meta=l?'Zuletzt am '+esc(deDate(l.date)):'Erstes Mal – starte mit leichtem Gewicht.';
     return '<article class="ex'+(nd===sets.length?' full':'')+'" data-id="'+e.id+'"><div class="exh"><h2>'+esc(e.n)+'</h2><span class="cnt">'+nd+'/'+sets.length+'</span></div>'+
-    '<p class="meta">'+tgt+' · '+meta+'</p>'+(up?'<span class="hint">↑ +2,5 kg – letztes Mal alle Wdh. geschafft</span>':'')+
+    '<p class="meta">'+tgt+' · '+meta+'</p>'+(up?'<span class="hint">↑ +2,5 kg – letztes Mal alle Wdh. geschafft</span>':(l&&l.sets.some(s=>num(s.r)!=null&&num(s.r)<e.lo)?'<span class="hint warn">Letztes Mal unter '+e.lo+' Wdh. – Gewicht halten, erst die Wdh. schaffen</span>':''))+
     '<div class="rows"><div class="rh"><span></span><span>Gewicht</span><span>Wdh.</span><span></span></div>'+sets.map((s,i)=>{
       const ls=l&&l.sets[i],prev=ls?fmt(num(ls.kg))+' × '+fmt(num(ls.r)):'';
       const ph=ls&&num(ls.r)!=null?(up?e.lo:num(ls.r)):e.lo;
@@ -265,12 +297,14 @@ function render(){
       '<label><input inputmode="decimal" data-e="'+e.id+'" data-i="'+i+'" data-f="kg" value="'+esc(s.kg)+'" placeholder="0" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Gewicht"><span>kg</span></label>'+
       '<label><input inputmode="numeric" data-e="'+e.id+'" data-i="'+i+'" data-f="r" value="'+esc(s.r)+'" placeholder="'+ph+'" aria-label="'+esc(e.n)+' Satz '+(i+1)+' Wiederholungen"><span>Wdh</span></label>'+
       '<button class="chk" data-e="'+e.id+'" data-i="'+i+'" aria-pressed="'+s.done+'" aria-label="Satz '+(i+1)+' erledigt">✓</button></div>'}).join('')+'</div>'+
-    '<div class="adj"><select class="rsel" data-rest="'+e.id+'" aria-label="Pausenzeit für '+esc(e.n)+'">'+[30,45,60,75,90,105,120,150,180,240].map(s=>'<option value="'+s+'"'+(s===restOf(e.id)?' selected':'')+'>Pause '+(s<60?s+' s':mmss(s))+'</option>').join('')+'</select><button class="sec" data-add="'+e.id+'">+ Satz</button>'+(sets.length>1?'<button class="sec" data-rem="'+e.id+'">− Satz</button>':'')+'</div>'+
+    '<div class="adj"><button class="sec tbtn" data-pick="'+e.id+'" aria-expanded="'+(pickEx===e.id)+'">⏱ Pause '+mmss(restOf(e.id))+'</button><button class="sec" data-add="'+e.id+'">+ Satz</button>'+(sets.length>1?'<button class="sec" data-rem="'+e.id+'">− Satz</button>':'')+'</div>'+
+    (pickEx===e.id?pickerHTML():'')+
     '<details class="more"><summary>Technik &amp; Notizen</summary><ul>'+e.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+
     '<p><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.n.replace(/\(.*\)/,'')+' richtige Ausführung')+'" target="_blank" rel="noopener">Videos zur Ausführung ansehen ↗</a></p>'+
     '<textarea data-note="'+e.id+'" placeholder="Eigene Notiz, z. B. Sitzhöhe 4, Griff weit" aria-label="Notiz zu '+esc(e.n)+'">'+esc(S.notes[e.id]||'')+'</textarea></details></article>';
   }).join('');
   renderProg();renderHist();renderExp();showDur();placeTimer();
+  if(pickEx)bindWheels();
 }
 
 function renderProg(){
@@ -303,7 +337,6 @@ function showDur(){
 }
 setInterval(showDur,1000);
 
-$('list').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.rest){S.cfg.restEx=S.cfg.restEx||{};S.cfg.restEx[t.dataset.rest]=+t.value;save()}});
 $('list').addEventListener('input',ev=>{
   const t=ev.target;
   if(t.dataset.note){S.notes[t.dataset.note]=t.value;save();return}
@@ -311,6 +344,14 @@ $('list').addEventListener('input',ev=>{
   touch();draft(cur)[t.dataset.e][+t.dataset.i][t.dataset.f]=t.value;save();
 });
 $('list').addEventListener('click',ev=>{
+  const pk=ev.target.closest('[data-pick],[data-pickok],[data-pickx],[data-pstep]');
+  if(pk){
+    if(pk.dataset.pick){pickEx=pickEx===pk.dataset.pick?null:pk.dataset.pick;pick=restOf(pk.dataset.pick)}
+    else if(pk.dataset.pstep){readWheels();pick=Math.max(5,Math.min(9*60+55,pick+ +pk.dataset.pstep));setWheels(true);return}
+    else if(pk.dataset.pickok){readWheels();if(pick<5)pick=5;S.cfg.restEx=S.cfg.restEx||{};S.cfg.restEx[pickEx]=pick;save();pickEx=null}
+    else pickEx=null;
+    const id=pk.closest('.ex').dataset.id,y=pk.closest('.ex').getBoundingClientRect().top;render();
+    const c=document.querySelector('.ex[data-id="'+id+'"]');if(c)window.scrollBy(0,c.getBoundingClientRect().top-y);return}
   const ad=ev.target.closest('[data-add],[data-rem]');
   if(ad){const id=ad.dataset.add||ad.dataset.rem,arr=draft(cur)[id];
     if(ad.dataset.add){const lastS=arr[arr.length-1];arr.push({kg:lastS?lastS.kg:'',r:'',done:false})}else if(arr.length>1)arr.pop();
@@ -393,7 +434,9 @@ function startTimer(sec,ex){if(ex)tEx=ex;placeTimer();total=sec;endAt=Date.now()
 function stopTimer(){clearInterval(tick);$('timer').style.display='none'}
 $('plus').addEventListener('click',()=>{if(endAt<=Date.now())startTimer(15);else{endAt+=15000;total+=15;showT()}});
 $('minus').addEventListener('click',()=>{endAt-=15000;showT()});
-$('stop').addEventListener('click',stopTimer);
+$('stop').addEventListener('click',()=>{stopTimer();
+  const d=draft(cur),ex=P[cur].ex,i=ex.findIndex(x=>x.id===tEx);
+  if(i>=0&&d[tEx].every(s=>s.done)){const nx=ex.slice(i+1).find(x=>!d[x.id].every(s=>s.done));const c=nx&&document.querySelector('.ex[data-id="'+nx.id+'"]');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* Sicherung */
 $('copy').addEventListener('click',async()=>{
