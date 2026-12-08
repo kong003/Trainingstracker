@@ -39,7 +39,7 @@ Abgeleitet aus der Recherche zu Hevy und Strong, App-Store-Bewertungen und Featu
 - Automatischer Pausentimer beim Abhaken. Er erscheint **direkt in der Karte der Übung**, bei der gerade abgehakt wurde, und nicht als Leiste am unteren Rand (Wunsch des Nutzers). Technisch wird `#timer` nach jedem Render per `placeTimer()` hinter die `.rows` der Übung `tEx` verschoben, vorher wird er in `body` gerettet, weil `innerHTML` die Liste neu aufbaut. Mit Ton (WebAudio, wird beim ersten Tipp freigeschaltet), Vibration und ±15 s. Er rechnet mit einem Endzeitpunkt, damit er im Hintergrund nicht abdriftet.
 - Gewicht vom letzten Mal vorausgefüllt, alte Wiederholungen als „vorher“. Beim Abhaken ohne Eingabe wird der Platzhalter übernommen, und das Gewicht wird in die folgenden leeren Sätze kopiert.
 - Steigerungsvorschlag: automatisch +2,5 kg
-- Aufwärmsätze (50 % und 70 %) für die erste Übung
+- Aufwärmsätze (50 % und 70 %) für die erste Übung, abhakbar. Das Abhaken startet eine Pause von 60 s (`WARMREST`), der Timer erscheint im Aufwärmkasten. Der Status liegt in `draft[plan]._warm` und zählt nicht zum Verlauf.
 - Technik-Tipps, YouTube-Suchlink und eigene Notizen pro Übung
 - Trainingsdauer, Wochenziel 3/3, Rekordmeldung, Fortschrittskurve, Verlauf mit Löschen (Bestätigung durch zweiten Tipp)
 - Display wach halten (Wake Lock API), schaltet sich beim ersten Satz einer Einheit automatisch ein
@@ -66,6 +66,7 @@ Abgeleitet aus der Recherche zu Hevy und Strong, App-Store-Bewertungen und Featu
 | 2026-12-08 | Pausentimer aus der festen Leiste unten in die jeweilige Übungskarte verschoben |
 | 2026-12-08 | Pausenzeit pro Übung statt einer globalen Zeit, die globale Einstellung entfällt (alter Wert `cfg.rest` wird ignoriert) |
 | 2026-12-08 | Dropdown für die Pausenzeit durch Scroll-Räder ersetzt (Nutzer fand das Dropdown merkwürdig) |
+| 2026-12-08 | Aufwärmsätze abhakbar mit Pausentimer (Nutzer: man braucht schon nach dem Aufwärmen eine Pause) |
 | 2026-12-08 | Eigene Verbesserungen: Wake Lock automatisch, Hinweis bei verfehlten Wdh., Sprung zur nächsten Übung |
 
 ## Regeln für die Weiterarbeit
