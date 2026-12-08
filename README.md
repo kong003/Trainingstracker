@@ -10,7 +10,7 @@ Eine schlanke Web-App fürs Handy, die einen Ganzkörperplan für Anfänger abbi
 - **Automatischer Pausentimer** direkt in der Übungskarte: Er startet, sobald du einen Satz abhakst, und meldet sich mit Ton und Vibration. Die Pausenzeit stellst du pro Übung ein, mit ±15 s passt du sie spontan an.
 - **Satzzahl einstellbar** (Standard 2), dazu „+ Satz“ und „− Satz“ pro Übung.
 - **Schnelles Abhaken**: Ein Tipp auf ✓ übernimmt die vorgeschlagenen Wiederholungen. Das Gewicht wandert automatisch in die nächsten Sätze.
-- **Aufwärmsätze**: Für die erste Übung werden 50 % und 70 % des Arbeitsgewichts vorgeschlagen, zum Abhaken. Nach dem letzten startet die normale Pause.
+- **Aufwärmen pro Übung**: eine Zeile vor Satz 1 mit Gewichtsvorschlag (50 % / 70 %). Das Abhaken startet die normale Pause bis zum ersten Arbeitssatz.
 - **Übung tauschen**: Für jede Übung gibt es gleichwertige Alternativen, z. B. Kniebeuge statt Beinpresse.
 - **Gewicht per − / +** in passenden Schritten (2,5 kg, bei Kurzhanteln 2 kg).
 - **Technik-Tipps, Video-Link und eigene Notizen** zu jeder Übung, zum Beispiel für die Sitzeinstellung.

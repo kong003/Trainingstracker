@@ -43,7 +43,7 @@ Abgeleitet aus der Recherche zu Hevy und Strong, App-Store-Bewertungen und Featu
 - Gewicht vom letzten Mal vorausgefüllt, alte Wiederholungen als „vorher“. Beim Abhaken ohne Eingabe wird der Platzhalter übernommen, und das Gewicht wird in die folgenden leeren Sätze kopiert.
 - Steigerungsvorschlag: automatisch + `step` kg
 - Gewicht per −/+-Knöpfen neben dem Eingabefeld, in Schritten von `step`
-- Aufwärmsätze (50 % und 70 %) für die erste Übung, abhakbar. **Zwischen den Aufwärmsätzen gibt es keine Pause.** Erst nach dem letzten Aufwärmsatz startet die normale Pause der ersten Übung (`restOf`), der Timer erscheint in deren Karte. Der Status liegt in `draft[plan]._warm` und zählt nicht zum Verlauf.
+- **Aufwärmen pro Übung:** In jeder Übungskarte steht vor Satz 1 eine Zeile „Aufwärmen“ mit Gewichtsvorschlag (10× 50 %, 5× 70 % des ersten Arbeitsgewichts, gerundet auf `step`) und einem ✓. Das Abhaken startet sofort die normale Pause dieser Übung (`restOf`) in ihrer Karte. Status in `draft[plan]._wu[id]`, zählt nicht zum Verlauf. Einen separaten Aufwärmkasten oben gibt es nicht mehr (Wunsch des Nutzers). Ein altes `_warm`-Array wird ignoriert.
 - Technik-Tipps, YouTube-Suchlink und eigene Notizen pro Übung
 - Trainingsdauer, Wochenziel 3/3, Rekordmeldung, Fortschrittskurve, Verlauf mit Löschen (Bestätigung durch zweiten Tipp)
 - Display wach halten (Wake Lock API), schaltet sich beim ersten Satz einer Einheit automatisch ein
@@ -72,6 +72,7 @@ Abgeleitet aus der Recherche zu Hevy und Strong, App-Store-Bewertungen und Featu
 | 2026-12-08 | Dropdown für die Pausenzeit durch Scroll-Räder ersetzt (Nutzer fand das Dropdown merkwürdig) |
 | 2026-12-08 | Aufwärmsätze abhakbar mit Pausentimer (Nutzer: man braucht schon nach dem Aufwärmen eine Pause) |
 | 2026-12-08 | Korrektur: keine Pause zwischen den Aufwärmsätzen, nach dem letzten die normale Übungspause (vorher fix 60 s nach jedem) |
+| 2026-12-08 | Aufwärmkasten oben entfernt, stattdessen eine Zeile „Aufwärmen“ vor Satz 1 in jeder Übung, ✓ startet die normale Übungspause |
 | 2026-12-08 | Übungen pro Slot tauschbar, `cp` umbenannt in „Brustpresse (Maschine)“, `sp` in „Schulterdrücken (Maschine)“ (die IDs bleiben) |
 | 2026-12-08 | Gewicht per −/+-Knöpfen, Schrittweite pro Übung |
 | 2026-12-08 | Eigene Verbesserungen: Wake Lock automatisch, Hinweis bei verfehlten Wdh., Sprung zur nächsten Übung |
