@@ -75,6 +75,7 @@ Abgeleitet aus der Recherche zu Hevy und Strong, App-Store-Bewertungen und Featu
 | 2026-12-08 | Aufwärmkasten oben entfernt, stattdessen eine Zeile „Aufwärmen“ vor Satz 1 in jeder Übung, ✓ startet die normale Übungspause |
 | 2026-12-08 | Übungen pro Slot tauschbar, `cp` umbenannt in „Brustpresse (Maschine)“, `sp` in „Schulterdrücken (Maschine)“ (die IDs bleiben) |
 | 2026-12-08 | Gewicht per −/+-Knöpfen, Schrittweite pro Übung |
+| 2026-12-10 | Geprüft, nicht umgesetzt: Steuerung über die Mitteilungszentrale (nächster Satz, kg/Wdh. eintragen). Grund: iOS-Web-Apps zeigen keine Aktionsknöpfe in Mitteilungen, Texteingabe in Web-Mitteilungen gibt es auch auf Android nur hinter einem Experimentier-Flag, und zeitgesteuerte lokale Mitteilungen (Notification Triggers) wurden nie ausgeliefert. Dafür bräuchte es eine native App (iOS: Live Activity / Mitteilungsaktionen) |
 | 2026-12-08 | Eigene Verbesserungen: Wake Lock automatisch, Hinweis bei verfehlten Wdh., Sprung zur nächsten Übung |
 
 ## Regeln für die Weiterarbeit
